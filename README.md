@@ -93,8 +93,8 @@ The English version shows the Japanese screens; the captions give each button's 
 
 | English | 日本語 (Japanese) |
 |:---:|:---:|
-| [![Voice2Doc setup guide video (English)](https://img.youtube.com/vi/skiT6SxcPdM/hqdefault.jpg)](https://youtu.be/skiT6SxcPdM) | [![Voice2Doc setup guide video (Japanese)](https://img.youtube.com/vi/HNJr572inao/hqdefault.jpg)](https://youtu.be/HNJr572inao) |
-| [Watch on YouTube](https://youtu.be/skiT6SxcPdM) | [YouTube で見る](https://youtu.be/HNJr572inao) |
+| [![Voice2Doc setup guide video (English)](https://img.youtube.com/vi/mCYZCgp2CH4/hqdefault.jpg)](https://youtu.be/mCYZCgp2CH4) | [![Voice2Doc setup guide video (Japanese)](https://img.youtube.com/vi/xROJYjjcyA8/hqdefault.jpg)](https://youtu.be/xROJYjjcyA8) |
+| [Watch on YouTube](https://youtu.be/mCYZCgp2CH4) | [YouTube で見る](https://youtu.be/xROJYjjcyA8) |
 
 1. Install [Vibe](https://github.com/thewh1teagle/vibe/releases) if you have not yet (download `vibe_3.3.2_x64-setup.exe`
    from **Assets** and run it; close its window with the × after it finishes downloading the model).
