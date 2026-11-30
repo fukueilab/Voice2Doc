@@ -85,8 +85,8 @@ Hugging Face からダウンロードし、別の Whisper モデルは、設定�
 
 | 日本語 | English（英語） |
 |:---:|:---:|
-| [![話書き(Voice2Doc)導入設定手順の動画（日本語）](https://img.youtube.com/vi/HNJr572inao/hqdefault.jpg)](https://youtu.be/HNJr572inao) | [![Voice2Doc の導入設定手順の動画（英語）](https://img.youtube.com/vi/skiT6SxcPdM/hqdefault.jpg)](https://youtu.be/skiT6SxcPdM) |
-| [YouTube で見る](https://youtu.be/HNJr572inao) | [Watch on YouTube](https://youtu.be/skiT6SxcPdM) |
+| [![話書き(Voice2Doc)導入設定手順の動画（日本語）](https://img.youtube.com/vi/xROJYjjcyA8/hqdefault.jpg)](https://youtu.be/xROJYjjcyA8) | [![Voice2Doc の導入設定手順の動画（英語）](https://img.youtube.com/vi/mCYZCgp2CH4/hqdefault.jpg)](https://youtu.be/mCYZCgp2CH4) |
+| [YouTube で見る](https://youtu.be/xROJYjjcyA8) | [Watch on YouTube](https://youtu.be/mCYZCgp2CH4) |
 
 1. まだであれば [Vibe](https://github.com/thewh1teagle/vibe/releases) をインストールします（**Assets** の `vibe_3.3.2_x64-setup.exe` を実行。モデルのダウンロードが終わったら Vibe の画面は × で閉じて構いません）。
 2. リポジトリの [**Releases** ページ](https://github.com/fukueilab/Voice2Doc/releases) の最新版を開き、**Assets** から `Voice2Doc-Setup.exe`（約300MB）をダウンロードします。
