@@ -7,6 +7,11 @@ Pre-releases (`-beta.N`, `-rc.N`) are test builds before the stable version. See
 
 ## [Unreleased]
 
+### Changed
+- README: the installation steps now ask you to download the LLM model (`gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf`, about 4.2 GB,
+  or the smaller E2B model) from Hugging Face yourself and select it under *AI model* in Settings. The recommended free disk
+  space is now 8 GB. The app itself is unchanged: with *AI model* left at the default, it still downloads the E2B model on first use.
+
 ## [1.0.0-beta.8] - 2026-11-24
 
 ### Changed

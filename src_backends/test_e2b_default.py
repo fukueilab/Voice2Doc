@@ -57,8 +57,14 @@ def test_disk_requirement_is_7gb_by_default(monkeypatch):
     assert setup_checker.check_disk_space() is False
 
 
-def test_docs_say_2_6gb_and_7gb():
-    for name in ("README.md", "README.ja.md", "docs/install-guide.md", "docs/install-guide.en.md"):
+def test_docs_state_llm_size_and_disk_space():
+    """README は LLM（E4B 4.2GB）を各自で入れる前提のため 8GB を推奨し、E2B の 2.6GB も記載する"""
+    for name in ("README.md", "README.ja.md"):
+        text = _read(name)
+        assert re.search(r"2\.6 ?GB", text), name
+        assert re.search(r"4\.2 ?GB", text), name
+        assert re.search(r"8 ?GB", text), name
+    for name in ("docs/install-guide.md", "docs/install-guide.en.md"):
         text = _read(name)
         assert re.search(r"2\.6 ?GB", text), name
         assert re.search(r"7 ?GB", text), name
