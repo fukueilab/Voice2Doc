@@ -31,6 +31,11 @@
 > **画面は日本語と英語に対応しています。** 初回起動ウィザードが Windows の言語から選び、「設定 → 環境設定 → 言語」でいつでも切り替えられます。編集していない初期プロンプトと音声認識の言語も、選んだ言語に合わせて入れ替わります。
 >
 > **Vibe が最優先で必要です。** vibe-server.exe と FFmpeg は同梱していません。両方を含む [Vibe](https://github.com/thewh1teagle/vibe/releases) を、ページ下の **Assets** にある Windows 用インストーラー（例: `vibe_3.3.2_x64-setup.exe`。2026年11月13日時点の、Intel・AMD の CPU の Windows 用の名前です。数字の部分は新しい版で変わります）で入れてください。入れると Vibe が音声認識モデルを自動でダウンロードし、終わったら Vibe の画面は × で閉じて構いません。
+>
+> **LLM モデルも先に用意してください。** 文章の生成に使う Gemma 4 のモデルファイル（`.gguf`）は同梱していません。
+> Hugging Face から `gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf`（約4.2GB）をダウンロードし、例えば `ドキュメント` フォルダに
+> `LLM` フォルダを作って保存してください。Voice2Doc を入れたあと、設定でこのファイルを選びます（→ [インストール](#インストール)）。
+> このモデルは例で、PC の要件（メモリ・ディスク容量）を満たせば、ほかの `.gguf` モデルも使えます。
 
 ## 特長
 
@@ -70,14 +75,16 @@
 | --- | --- |
 | Windows 10 / 11（64bit） | 対応 OS |
 | [Vibe](https://github.com/thewh1teagle/vibe/releases) | **各自でインストールしてください（同梱していません）。** 音声認識の `vibe-server.exe` と `ffmpeg.exe` を提供し、アプリが自動検出します |
+| LLM モデル（`.gguf`） | **各自でダウンロードしてください（同梱していません）。** 例: [`gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf`](https://huggingface.co/unsloth/gemma-4-E4B-it-qat-GGUF/blob/main/gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf)（約4.2GB）。速度重視なら [`gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf`](https://huggingface.co/unsloth/gemma-4-E2B-it-qat-GGUF/blob/main/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf)（約2.6GB）。PC の要件を満たせば、ほかの `.gguf` モデルも使えます |
 | Microsoft Edge WebView2 Runtime | 画面表示に使用。Windows 11 と多くの Windows 10 では導入済み。未導入ならインストーラーが取得します |
 | Visual C++ Redistributable | 未導入ならインストーラーが取得します |
-| ディスク空き容量 | アプリ本体 約0.9GB ＋ Whisper モデル **1.6GB**（Vibe がダウンロード）＋ ローカル LLM **2.6GB**（初回利用時にアプリがダウンロード）。**7GB 以上**を推奨 |
-| インターネット（初回） | Whisper モデル（Vibe が取得）とローカル LLM、上記の前提ソフトのダウンロードに必要 |
+| ディスク空き容量 | アプリ本体 約0.9GB ＋ Whisper モデル **1.6GB**（Vibe がダウンロード）＋ LLM モデル **4.2GB**（E4B。E2B なら 2.6GB）。**8GB 以上**を推奨 |
+| インターネット（初回） | Whisper モデル（Vibe が取得）、LLM モデル（各自で Hugging Face から取得）、上記の前提ソフトのダウンロードに必要 |
 
-インストーラーには vibe-server.exe・FFmpeg・Whisper モデル・Gemma 4 モデルは**含まれていません**。vibe-server.exe と `ffmpeg.exe` は
-Vibe（`%LOCALAPPDATA%\vibe\`）のものを使い、既定の Whisper モデルは Vibe が自分でダウンロードします。ローカル LLM は初回利用時にアプリが
-Hugging Face からダウンロードし、別の Whisper モデルは、設定で選んで確認ダイアログで「ダウンロード」を押したときだけアプリがダウンロードします。
+インストーラーには vibe-server.exe・FFmpeg・Whisper モデル・LLM モデルは**含まれていません**。vibe-server.exe と `ffmpeg.exe` は
+Vibe（`%LOCALAPPDATA%\vibe\`）のものを使い、既定の Whisper モデルは Vibe が自分でダウンロードします。LLM モデルは各自で Hugging Face から
+ダウンロードし、設定の「AIモデルの指定」で選びます（指定しないまま文章を生成すると、アプリが初回に `gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf`
+を自動でダウンロードして使います）。別の Whisper モデルは、設定で選んで確認ダイアログで「ダウンロード」を押したときだけアプリがダウンロードします。
 
 ## インストール
 
@@ -89,11 +96,26 @@ Hugging Face からダウンロードし、別の Whisper モデルは、設定�
 | [YouTube で見る](https://youtu.be/xROJYjjcyA8) | [Watch on YouTube](https://youtu.be/mCYZCgp2CH4) |
 
 1. まだであれば [Vibe](https://github.com/thewh1teagle/vibe/releases) をインストールします（**Assets** の `vibe_3.3.2_x64-setup.exe` を実行。モデルのダウンロードが終わったら Vibe の画面は × で閉じて構いません）。
-2. リポジトリの [**Releases** ページ](https://github.com/fukueilab/Voice2Doc/releases) の最新版を開き、**Assets** から `Voice2Doc-Setup.exe`（約300MB）をダウンロードします。
-3. 実行してウィザードに従います。インストール先は `%LOCALAPPDATA%\Voice2Doc` で、管理者権限は不要です。
+2. **LLM モデルをダウンロードします。**
+   1. エクスプローラーで `ドキュメント` フォルダを開き、`LLM` という名前のフォルダを作ります（例: `C:\Users\<ユーザー名>\Documents\LLM`）。
+   2. Hugging Face の [gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf のページ](https://huggingface.co/unsloth/gemma-4-E4B-it-qat-GGUF/blob/main/gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf)
+      を開き、**download** を押します（約4.2GB。アカウント登録は不要です）。
+   3. ダウンロードした `gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf` を、作った `LLM` フォルダへ移します。
+
+   > **速度を重視する場合**: 文章の質は少し落ちますが、より小さく速い
+   > [`gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf`](https://huggingface.co/unsloth/gemma-4-E2B-it-qat-GGUF/blob/main/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf)（約2.6GB）も使えます。
+   > メモリが少ない PC や GPU の無い PC では、こちらの方が快適です。同じ `LLM` フォルダに保存し、手順6でこちらを選んでください。
+   >
+   > **ほかのモデルも使えます**: ここで挙げた2つは例です。llama.cpp で動く `.gguf` 形式のモデルであれば、
+   > お使いの PC のメモリ（GPU で動かす場合は GPU のメモリ）・ディスク容量に収まる範囲で、ほかのモデルも選べます。
+   > 大きいモデルほど文章の質は上がりやすい一方、必要なメモリが増え、処理に時間がかかります。
+3. リポジトリの [**Releases** ページ](https://github.com/fukueilab/Voice2Doc/releases) の最新版を開き、**Assets** から `Voice2Doc-Setup.exe`（約300MB）をダウンロードします。
+4. 実行してウィザードに従います。インストール先は `%LOCALAPPDATA%\Voice2Doc` で、管理者権限は不要です。
    最後のページに、音声認識に Vibe を使うことと、Vibe が未導入なら初回起動時に導入することが表示されます。「**Voice2Doc を起動する**」にチェックが入っているので、そのまま「完了」を押すとアプリが起動します。
-4. デスクトップまたはスタートメニューの **Voice2Doc** から起動します。初回起動ウィザードが開きます。前提条件のページで4項目がすべて「準備完了」になるまで「次へ」は押せません（Vibe がまだ無ければ、ここでも案内します。「再確認」または「vibe-server.exe の場所を指定する」で、アプリを再起動せずに認識させられます）。
+5. デスクトップまたはスタートメニューの **Voice2Doc** から起動します。初回起動ウィザードが開きます。前提条件のページで4項目がすべて「準備完了」になるまで「次へ」は押せません（Vibe がまだ無ければ、ここでも案内します。「再確認」または「vibe-server.exe の場所を指定する」で、アプリを再起動せずに認識させられます）。
    モデルのダウンロードが終わるまで待ってから文字起こしを行ってください。
+6. **LLM モデルを選びます。** メイン画面で **設定** を開き、「**モデル設定**」タブの「**AIモデルの指定**」の横にある「**選択**」を押して、
+   手順2で保存した `ドキュメント\LLM\gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf`（速度重視なら E2B のファイル）を選び、画面下の「**保存**」を押します。
 
 > **Microsoft Edge でのダウンロード**: インストーラーは新しく、コード署名もないため、Edge が「一般的にダウンロードされていません」と表示して
 > 保存しないことがあります。これは Edge の評判チェックで、ウイルスと判定されたわけではありません。ダウンロードの一覧で、ファイルの横の
@@ -120,7 +142,8 @@ Hugging Face からダウンロードし、別の Whisper モデルは、設定�
 3. 処理が終わると**処理履歴**が開きます。項目を開き、**テキスト / Word / PDF / Markdown** を選んで**ダウンロード**を押すと、
    `ダウンロード` フォルダに保存されます。
 4. プロンプト、モデル、既定のダウンロード形式は**設定**で変更できます。モデル設定タブの「AIモデルの指定」には、
-   ダウンロード済みの任意の `.gguf` ファイルのパスを指定できます（既定の `gemma4:e2b-qat(llama.cpp)` のままなら内蔵モデルを使います）。
+   ダウンロード済みの任意の `.gguf` ファイルのパスを指定できます（[インストール](#インストール)の手順6を参照。既定の
+   `gemma4:e2b-qat(llama.cpp)` のままなら、アプリが E2B モデルを自動でダウンロードして使います）。
    「**情報**」タブには、バージョン・ライセンス・リンク・必要なソフトウェアを表示します。
 
 設定は `%LOCALAPPDATA%\Voice2Doc\config.json`（インストール版）または `~\Documents\Voice2Doc\config.json`（ソース実行時）に保存され、
@@ -139,7 +162,7 @@ Hugging Face からダウンロードし、別の Whisper モデルは、設定�
 ## プライバシー
 
 - 文字起こしも文章の生成も、すべて**お使いの PC 上**で行われます。音声・動画・文字起こし・生成結果が外部へ送信されることはありません。
-- インターネットに接続するのは、Whisper モデルとローカル LLM のモデルファイルを Hugging Face から初回に一度だけダウンロードするとき
+- インターネットに接続するのは、Whisper モデルと（「AIモデルの指定」が既定のままのときの）ローカル LLM のモデルファイルを Hugging Face から初回に一度だけダウンロードするとき
   （vibe-server.exe が無く `openai-whisper` で認識する場合は、そのモデルを OpenAI の配布元から取得します）と、
   インストーラー・初回起動ウィザードが前提ソフト（VC++ Runtime / WebView2）を Microsoft から取得するときだけです。
 

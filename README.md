@@ -37,6 +37,11 @@ A short video (about 2 minutes) shows what Voice2Doc does and how to use it. Cli
 > [Vibe](https://github.com/thewh1teagle/vibe/releases), which provides both: download the Windows installer
 > (for example `vibe_3.3.2_x64-setup.exe`, the name for Windows on Intel/AMD PCs as of 13 Nov 2026; the version number changes in newer releases) from **Assets** at the bottom of that page and run it. Vibe then downloads a speech
 > recognition model by itself; when it finishes you can close the Vibe window with the ×.
+>
+> **Get an LLM model first, too.** The app does not include the Gemma 4 model file (`.gguf`) used to write the text.
+> Download `gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf` (about 4.2 GB) from Hugging Face and save it, for example, in a new `LLM`
+> folder inside your `Documents` folder. After installing Voice2Doc you select this file in Settings (see [Installation](#installation)).
+> This model is only an example: any other `.gguf` model works as long as your PC meets its requirements (memory and disk space).
 
 ## Features
 
@@ -77,14 +82,16 @@ pasted text / .txt / .md ──────────────────�
 | --- | --- |
 | Windows 10 / 11 (64-bit) | Supported OS |
 | [Vibe](https://github.com/thewh1teagle/vibe/releases) | **Install it yourself (not included).** It provides `vibe-server.exe` (speech recognition) and `ffmpeg.exe`, which the app finds automatically |
+| LLM model (`.gguf`) | **Download it yourself (not included).** Example: [`gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf`](https://huggingface.co/unsloth/gemma-4-E4B-it-qat-GGUF/blob/main/gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf) (about 4.2 GB); for speed, [`gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf`](https://huggingface.co/unsloth/gemma-4-E2B-it-qat-GGUF/blob/main/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf) (about 2.6 GB). Other `.gguf` models work too if your PC meets their requirements |
 | Microsoft Edge WebView2 Runtime | Draws the app window. Pre-installed on Windows 11 and most Windows 10 PCs; the installer fetches it if missing |
 | Visual C++ Redistributable | The installer fetches it if missing |
-| Disk space | About 0.9 GB for the app, **1.6 GB** for the Whisper model (Vibe downloads it) and **2.6 GB** for the local LLM (the app downloads it on first use) — plan for **7 GB or more** |
-| Internet (first run) | Needed to download the Whisper model (by Vibe), the local LLM, plus the prerequisites above |
+| Disk space | About 0.9 GB for the app, **1.6 GB** for the Whisper model (Vibe downloads it) and **4.2 GB** for the LLM model (E4B; 2.6 GB for E2B) — plan for **8 GB or more** |
+| Internet (first run) | Needed to download the Whisper model (by Vibe), the LLM model (by you, from Hugging Face), plus the prerequisites above |
 
-The installer does **not** include vibe-server.exe, FFmpeg, the Whisper model or the Gemma 4 model. vibe-server.exe and
-`ffmpeg.exe` come from Vibe (`%LOCALAPPDATA%\vibe\`), and Vibe downloads the default Whisper model itself. The app downloads the local LLM from
-Hugging Face on first use, and a different Whisper model only when you choose it in Settings (after you confirm the download).
+The installer does **not** include vibe-server.exe, FFmpeg, the Whisper model or the LLM model. vibe-server.exe and
+`ffmpeg.exe` come from Vibe (`%LOCALAPPDATA%\vibe\`), and Vibe downloads the default Whisper model itself. You download the LLM model
+from Hugging Face yourself and select it under *AI model* in Settings (if you leave that at the default, the app downloads
+`gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf` on first use). A different Whisper model is downloaded only when you choose it in Settings (after you confirm the download).
 
 ## Installation
 
@@ -98,13 +105,28 @@ The English version shows the Japanese screens; the captions give each button's 
 
 1. Install [Vibe](https://github.com/thewh1teagle/vibe/releases) if you have not yet (download `vibe_3.3.2_x64-setup.exe`
    from **Assets** and run it; close its window with the × after it finishes downloading the model).
-2. Download `Voice2Doc-Setup.exe` from the [**Releases** page](https://github.com/fukueilab/Voice2Doc/releases) (open the newest version and look under **Assets**; about 300 MB).
-3. Run it and follow the wizard. It installs to `%LOCALAPPDATA%\Voice2Doc` and needs no administrator rights.
+2. **Download an LLM model.**
+   1. In File Explorer, open your `Documents` folder and create a folder named `LLM` (for example `C:\Users\<your name>\Documents\LLM`).
+   2. Open the [gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf page](https://huggingface.co/unsloth/gemma-4-E4B-it-qat-GGUF/blob/main/gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf)
+      on Hugging Face and click **download** (about 4.2 GB; no account needed).
+   3. Move the downloaded `gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf` into the `LLM` folder.
+
+   > **If speed matters more**: the smaller, faster
+   > [`gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf`](https://huggingface.co/unsloth/gemma-4-E2B-it-qat-GGUF/blob/main/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf)
+   > (about 2.6 GB) also works, with somewhat lower writing quality. It is the better choice on PCs with little memory or no GPU.
+   > Save it in the same `LLM` folder and select it in step 6.
+   >
+   > **Other models work too**: these two are examples. Any `.gguf` model that llama.cpp can run can be used, as long as it fits
+   > your PC's memory (GPU memory when running on the GPU) and disk space. Larger models tend to write better but need more memory and take longer.
+3. Download `Voice2Doc-Setup.exe` from the [**Releases** page](https://github.com/fukueilab/Voice2Doc/releases) (open the newest version and look under **Assets**; about 300 MB).
+4. Run it and follow the wizard. It installs to `%LOCALAPPDATA%\Voice2Doc` and needs no administrator rights.
    The last page says that Voice2Doc uses Vibe for speech recognition and that, if Vibe is not installed yet, you install
    it when the app first starts. **Launch Voice2Doc** is checked, so press **Finish** to start the app.
-4. Start **Voice2Doc** from the desktop or Start menu shortcut. The first-run wizard opens. Its prerequisite page must show all four items as ready before **Next** is enabled; if Vibe
+5. Start **Voice2Doc** from the desktop or Start menu shortcut. The first-run wizard opens. Its prerequisite page must show all four items as ready before **Next** is enabled; if Vibe
    is still missing it links to Vibe again, and **Check again** (or **Specify the location of vibe-server.exe**) picks it up
    without restarting the app. Wait for the model downloads to finish before transcribing.
+6. **Select the LLM model.** Open **Settings**, go to the **Models** tab, click **Browse** next to **AI model**, choose
+   `Documents\LLM\gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf` (or the E2B file) from step 2, and press **Save** at the bottom.
 
 > **Downloading in Microsoft Edge**: because the installer is new and not code-signed, Edge may say the file "isn't commonly downloaded"
 > and not save it. This is Edge's reputation check, not a virus detection. In the download panel, click **… (More actions)** next to the
@@ -131,7 +153,8 @@ Details and troubleshooting: [docs/install-guide.en.md](docs/install-guide.en.md
 3. When processing finishes the **History** page opens. Open an item, pick **Text / Word / PDF / Markdown**, and press
    **Download** — the file is saved to your `Downloads` folder.
 4. Prompts, models and the default download format are in **Settings**. The *AI model* box on the model tab accepts the path of any
-   downloaded `.gguf` file (leave it at the default `gemma4:e2b-qat(llama.cpp)` to use the built-in model).
+   downloaded `.gguf` file (see step 6 of [Installation](#installation); if you leave it at the default
+   `gemma4:e2b-qat(llama.cpp)`, the app downloads the E2B model and uses it).
    The **About** tab shows the version, license, links and the required software.
 
 Settings are stored in `%LOCALAPPDATA%\Voice2Doc\config.json` (installed version) or
@@ -150,7 +173,7 @@ It never contains prompt or transcript text.
 ## Privacy
 
 - Transcription and text generation both run entirely **on your PC**. Audio, video, transcripts and results are never sent anywhere.
-- The app goes online only to download the Whisper model and the local LLM model from Hugging Face (once, on first use; when
+- The app goes online only to download the Whisper model and (when *AI model* is left at the default) the local LLM model from Hugging Face (once, on first use; when
   vibe-server.exe is missing and `openai-whisper` is used, its model comes from OpenAI's download server), and
   the installer and first-run wizard download the prerequisites (VC++ Runtime / WebView2) from Microsoft when they are missing.
 
